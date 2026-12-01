@@ -36,3 +36,16 @@ def deactivate_user(user_id: uuid.UUID, user_service: UserService = Depends(get_
         return user_service.deactivate(user_id)
     except UserNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@router.get("/users", response_model=list[UserOut])
+def list_users(user_service: UserService = Depends(get_user_service)):
+    return user_service.list_users()
+
+
+@router.post("/users/{user_id}/reactivate", response_model=UserOut)
+def reactivate_user(user_id: uuid.UUID, user_service: UserService = Depends(get_user_service)):
+    try:
+        return user_service.reactivate(user_id)
+    except UserNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

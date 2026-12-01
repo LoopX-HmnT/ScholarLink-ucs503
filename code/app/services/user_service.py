@@ -32,3 +32,13 @@ class UserService:
             user.is_active = False
             self.users.save(user)
         return user
+
+    def list_users(self) -> list[User]:
+        return self.users.list_all()
+
+    def reactivate(self, user_id: uuid.UUID) -> User:
+        user = self._get_or_raise(user_id)
+        if not user.is_active:
+            user.is_active = True
+            self.users.save(user)
+        return user

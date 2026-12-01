@@ -60,3 +60,6 @@ class UserRepository:
             .limit(limit)
             .all()
         )
+
+    def list_all(self) -> list[User]:
+        return self.db.query(User).order_by(User.full_name, User.id).all()

@@ -29,6 +29,8 @@ async function upload(path, formData, token) {
 }
 
 export const api = {
+  adminUsers: (token) => request('/admin/users', {headers: {Authorization: `Bearer ${token}`}}),
+  adminAction: (id, action, token) => request(`/admin/users/${encodeURIComponent(id)}/${action}`, {method: 'POST', headers: {Authorization: `Bearer ${token}`}}),
   register: (payload) =>
     request("/auth/register", { method: "POST", body: JSON.stringify(payload) }),
   login: (payload) =>

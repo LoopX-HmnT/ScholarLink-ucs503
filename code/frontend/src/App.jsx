@@ -1,3 +1,4 @@
+import AdminPortal from "./admin/AdminPortal.jsx";
 import { useState } from "react";
 import { api } from "./api";
 import UploadForm from "./UploadForm.jsx";
@@ -1016,6 +1017,8 @@ export default function App() {
   /* =======================================================
      LOGGED-IN APPLICATION
   ======================================================= */
+
+  if (user?.role === "admin") return <AdminPortal user={user} token={token} onLogout={logout} />;
 
   return (
     <div className="app-shell">

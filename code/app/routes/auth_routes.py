@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
+from app.core.enums import UserRole
 from app.core.exceptions import (
     EmailAlreadyRegisteredError,
     InactiveUserError,
@@ -20,6 +21,8 @@ def get_auth_service(db: Session = Depends(get_db)) -> AuthService:
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, auth_service: AuthService = Depends(get_auth_service)):
+    if payload.role == UserRole.ADMIN:
+        raise HTTPException(status_code=403, detail="Admin accounts must be provisioned by an operator")
     try:
         user = auth_service.register(
             email=payload.email,
